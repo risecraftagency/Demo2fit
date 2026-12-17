@@ -154,6 +154,7 @@ const SITE_CONFIG = {
   };
   range.addEventListener("input", () => setPos(Number(range.value)));
   ba.addEventListener("pointerdown", e => ba.setPointerCapture(e.pointerId));
+  ["pointerdown", "keydown"].forEach(type => ba.addEventListener(type, () => ba.classList.add("is-used"), { once: true }));
   ba.addEventListener("pointermove", e => { if (ba.hasPointerCapture(e.pointerId)) fromPointer(e); });
   ba.addEventListener("pointerup", fromPointer);
 
@@ -208,6 +209,28 @@ const SITE_CONFIG = {
       en.target.classList.add("is-in");
       obs.unobserve(en.target);
     }));
+    $$(".stats li, .cases li, .road li").forEach((el, i) => {
+      el.classList.add("reveal");
+      el.style.transitionDelay = (i % 4) * 80 + "ms";
+    });
     $$(".reveal").forEach(el => reveal.observe(el));
+
+    /* Compteurs : la valeur finale reste dans le HTML, le décompte ne part jamais de zéro */
+    const counters = new IntersectionObserver((entries, obs) => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const el = en.target, final = el.textContent, match = final.match(/\d+(,\d)?/);
+      const target = parseFloat(match[0].replace(",", ".")), digits = match[1] ? 1 : 0;
+      let start;
+      const step = now => {
+        start ??= now;
+        const t = Math.min((now - start) / 900, 1);
+        const value = target * (1 - 0.5 * Math.pow(1 - t, 3));
+        el.textContent = t < 1 ? final.replace(match[0], value.toFixed(digits).replace(".", ",")) : final;
+        if (t < 1) requestAnimationFrame(step);
+      };
+      obs.unobserve(el);
+      requestAnimationFrame(step);
+    }), { threshold: 1 });
+    $$(".stats [data-count]").forEach(n => counters.observe(n));
   }
 })();

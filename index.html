@@ -2,12 +2,11 @@
 <html lang="fr-MA" dir="ltr">
 <head>
 <!--
-  Démo : photo hero Unsplash (Dane Wetton, licence Unsplash).
+  MODE: DEMO. Images Unsplash : hero (Dane Wetton), slider (Nasim Keshmiri).
   Production :
-    assets/salma-portrait.webp  -> image hero (puis retirer l'attribut data-demo)
-    assets/before-1.webp        -> slider avant (déjà branché)
-    assets/after-1.webp         -> slider après (déjà branché)
-    assets/og-image.jpg         -> 1200 x 630
+    assets/salma-portrait.webp  -> image hero (retirer data-demo)
+    assets/before-1.webp, assets/after-1.webp -> slider (retirer data-demo et .ba__demo)
+    assets/og-image.jpg         -> og:image, 1200 x 630
   Remplacer https://votre-domaine.ma/ partout.
 -->
 <meta charset="utf-8">
@@ -21,13 +20,13 @@
 <meta property="og:url" content="https://votre-domaine.ma/">
 <meta property="og:title" content="6 à 10 kg en moins en 8 semaines, avec le tajine au menu">
 <meta property="og:description" content="Coaching 100 % femmes, à Casablanca et en ligne partout au Maroc.">
-<meta property="og:image" content="https://votre-domaine.ma/assets/og-image.jpg">
+<meta property="og:image" content="https://images.unsplash.com/photo-1552196603-d02485940b9f?auto=format&fit=crop&w=640&h=336&q=75&fm=jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><path d='M5 0l5 5-5 5-5-5z' fill='%23B4532F'/></svg>">
 <link rel="preconnect" href="https://unsplash.com">
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -70,16 +69,16 @@
   </div>
   <figure class="hero__media" data-demo>
     <img src="https://images.unsplash.com/photo-1552196603-d02485940b9f?auto=format&fit=crop&w=640&q=75&fm=webp" alt="Femme en séance sur un tapis de sport" width="640" height="800" fetchpriority="high">
-    <figcaption><strong>Coach Salma</strong>Fitness et nutrition sportive, Casablanca</figcaption>
+    <figcaption class="hero__badge"><strong>Coach Salma</strong>Fitness et nutrition sportive, Casablanca</figcaption>
   </figure>
 </section>
 
 <section class="authority" aria-label="Coach Salma en chiffres">
   <ul class="stats wrap">
-    <li><b>85+</b>femmes accompagnées au Maroc</li>
-    <li><b>4,8/5</b>sur 62 avis</li>
+    <li><b data-count>85+</b>femmes accompagnées au Maroc</li>
+    <li><b data-count>4,8/5</b>sur <span data-count>62</span> avis</li>
     <li><b>3 × 30 min</b>par semaine, chez toi</li>
-    <li><b>Jour 10</b>premiers résultats</li>
+    <li><b data-count>Jour 10</b>premiers résultats</li>
   </ul>
   <div class="marquee">
     <div class="marquee__track">
@@ -113,15 +112,16 @@
   <div class="wrap">
     <h2 class="reveal">Kenza, Nadia, Imane&nbsp;: trois quotidiens différents</h2>
     <div class="proof">
-      <figure>
+      <figure data-demo>
         <div class="ba">
-          <img src="assets/after-1.webp" alt="Silhouette après l’accompagnement" width="640" height="800" loading="lazy">
-          <img class="ba__before" src="assets/before-1.webp" alt="Silhouette avant l’accompagnement" width="640" height="800" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1764111585875-1c09efea69ae?auto=format&fit=crop&w=640&q=75&fm=webp" alt="Photo de démonstration, côté après" width="640" height="800" loading="lazy">
+          <img class="ba__before" src="https://images.unsplash.com/photo-1764111585854-e447928a6eeb?auto=format&fit=crop&w=640&q=75&fm=webp" alt="Photo de démonstration, côté avant" width="640" height="800" loading="lazy">
           <span class="ba__tag ba__tag--l">Avant</span><span class="ba__tag ba__tag--r">Après</span>
-          <span class="ba__line" aria-hidden="true"></span>
+          <span class="ba__demo">Démo, pas une cliente</span>
+          <span class="ba__line" aria-hidden="true"><span class="ba__knob"></span></span>
           <input type="range" min="0" max="100" value="50" aria-label="Comparer les photos avant et après">
         </div>
-        <figcaption class="note">Une cliente accompagnée par Salma</figcaption>
+        <figcaption class="note">Photos d’illustration, sans résultat réel</figcaption>
       </figure>
       <div>
         <ul class="cases">
